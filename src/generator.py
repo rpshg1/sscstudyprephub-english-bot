@@ -99,8 +99,10 @@ def _default_invoke_gemini(spec: SlotSpec, prompt: str, model: str) -> BaseModel
             response_schema=spec.schema,
         ),
     )
-    if response.parsed:
-        return response.parsed
+    if response.parsed is not None:
+        if isinstance(response.parsed, spec.schema):
+            return response.parsed
+        return spec.schema.model_validate(response.parsed)
     if response.text:
         return spec.schema.model_validate_json(response.text)
     raise RuntimeError(f"Model '{model}' returned an empty response.")

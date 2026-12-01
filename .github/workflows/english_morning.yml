@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: 'Post even if morning slot already posted today / outside window'
+        description: 'Post even if morning slot already posted for target date'
         required: false
         default: false
         type: boolean
@@ -16,6 +16,8 @@ on:
         required: false
         default: false
         type: boolean
+  repository_dispatch:
+    types: [morning_dose]
 
 permissions:
   contents: write
@@ -47,10 +49,11 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID != '' && secrets.TELEGRAM_CHAT_ID || '@sscstudyprephub' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          FORCE_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.force }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          FORCE_RUN: ${{ inputs.force == true && 'true' || 'false' }}
         run: |
-          FLAGS=(--slot morning)
-          if [ "${{ inputs.force }}" = "true" ]; then
+          FLAGS=(--slot morning --event "${GITHUB_EVENT_NAME}")
+          if [ "${FORCE_RUN}" = "true" ]; then
             FLAGS+=(--force)
           fi
           if [ "${{ inputs.dry_run }}" = "true" ]; then
@@ -66,8 +69,13 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/history.json
             git commit -m "chore: update posted English history (morning) [skip ci]"
-            git pull --rebase origin main
-            git push origin HEAD:main
+            for attempt in 1 2 3; do
+              if git pull --rebase origin main && git push origin HEAD:main; then
+                exit 0
+              fi
+              sleep 3
+            done
+            exit 1
           else
             echo "No changes to data/history.json."
           fi

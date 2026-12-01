@@ -14,7 +14,14 @@ from .history_store import (
     record_posted_items,
     save_history,
 )
-from .slots import current_ist_now, is_within_slot_window, resolve_catchup_slot, resolve_slot
+from .slots import (
+    current_ist_now,
+    is_quiet_hours_ist,
+    is_within_slot_window,
+    resolve_catchup_slot,
+    resolve_slot,
+    resolve_slot_target_datetime,
+)
 from .telegram_client import send_telegram_html
 
 DEFAULT_HISTORY_PATH = Path(__file__).resolve().parent.parent / "data" / "history.json"
@@ -58,7 +65,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--force",
         action="store_true",
         default=os.getenv("FORCE_RUN", "").lower() in ("true", "1"),
-        help="Post even if this slot was already posted today (IST) or outside slot window.",
+        help="Post even if this slot was already posted for the target date (IST).",
+    )
+    parser.add_argument(
+        "--event",
+        default=os.getenv("GITHUB_EVENT_NAME", "manual"),
+        help="Trigger event source (schedule, workflow_dispatch, repository_dispatch, manual).",
     )
     return parser.parse_args(argv)
 
@@ -69,28 +81,35 @@ def run(args: argparse.Namespace) -> int:
     _configure_utf8_stdout()
 
     now_ist = current_ist_now()
-    date_iso = now_ist.strftime("%Y-%m-%d")
-    date_label = now_ist.strftime("%d %b %Y")
     history = load_history(args.history_file)
+    event_name = getattr(args, "event", "manual")
 
     if args.slot == "catchup":
+        date_iso = now_ist.strftime("%Y-%m-%d")
+        date_label = now_ist.strftime("%d %b %Y")
         spec = resolve_catchup_slot(history.get("posted_log", []), now_ist=now_ist)
         if spec is None:
             print(f"[Skip] No due unposted slot at {now_ist.strftime('%H:%M')} IST ({date_iso}).")
             return 0
     else:
         spec = resolve_slot(args.slot, now_ist=now_ist)
+        target_dt = resolve_slot_target_datetime(spec.name, now_ist=now_ist, event_name=event_name)
+        date_iso = target_dt.strftime("%Y-%m-%d")
+        date_label = target_dt.strftime("%d %b %Y")
+
+        if target_dt.date() != now_ist.date():
+            print(
+                f"[Notice] Delayed '{event_name}' run for '{spec.name}' arrived at "
+                f"{now_ist.strftime('%Y-%m-%d %I:%M %p')} IST; attributing to slot date {date_iso}."
+            )
+        elif event_name == "schedule" and not is_within_slot_window(spec.name, now_ist=now_ist):
+            print(
+                f"[Notice] Scheduled '{spec.name}' run arrived late at {now_ist.strftime('%I:%M %p')} IST; "
+                "posting missed slot instead of dropping it."
+            )
+
         if not args.dry_run and not args.force and already_posted_slot(history, date_iso, spec.name):
             print(f"[Skip] Slot '{spec.name}' already posted on {date_iso} IST. Pass --force to override.")
-            return 0
-        if not args.dry_run and not args.force and not is_within_slot_window(spec.name, now_ist=now_ist):
-            print(
-                f"\n==================================================\n"
-                f"[BLOCKED] Current time is {now_ist.strftime('%I:%M %p')} IST.\n"
-                f"[BLOCKED] Outside allowed posting window for '{spec.name}' dose ({spec.schedule_label}).\n"
-                f"[BLOCKED] Cron was delayed by GitHub runner. Aborting cleanly to prevent student disturbance.\n"
-                f"=================================================="
-            )
             return 0
 
     print(f"Generating '{spec.name}' ({spec.schedule_label}) post for {date_label} using {args.model}...")
@@ -103,7 +122,11 @@ def run(args: argparse.Namespace) -> int:
         print("\n--- END PREVIEW ---")
         return 0
 
-    responses = send_telegram_html(message_html)
+    silent = event_name == "schedule" and is_quiet_hours_ist(now_ist)
+    if silent:
+        print(f"[Quiet Hours] Sending '{spec.name}' dose silently at {now_ist.strftime('%I:%M %p')} IST.")
+
+    responses = send_telegram_html(message_html, silent=silent)
     record_posted_items(
         history=history,
         categories=spec.categories,
@@ -118,6 +141,7 @@ def run(args: argparse.Namespace) -> int:
 
 def main() -> int:
     """CLI wrapper returning process exit code."""
+    load_dotenv()
     return run(parse_args())
 
 

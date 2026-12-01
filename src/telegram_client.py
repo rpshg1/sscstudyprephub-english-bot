@@ -20,6 +20,7 @@ def send_telegram_html(
     bot_token: str | None = None,
     chat_id: str | None = None,
     max_retries: int = 3,
+    silent: bool = False,
 ) -> List[dict]:
     """Post an HTML-formatted message (splitting if >4000 chars) to Telegram."""
     token = (bot_token or os.getenv("TELEGRAM_BOT_TOKEN", "")).strip()
@@ -41,6 +42,8 @@ def send_telegram_html(
             "parse_mode": "HTML",
             "disable_web_page_preview": True,
         }
+        if silent:
+            payload["disable_notification"] = True
 
         for attempt in range(1, max_retries + 1):
             try:
