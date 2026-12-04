@@ -252,7 +252,12 @@
     "feat | feet",
     "device | devise",
     "ingenious | ingenuous",
-    "wary | weary"
+    "wary | weary",
+    "cereal | serial",
+    "emersion | immersion",
+    "hoard | horde",
+    "shear | sheer",
+    "wail | wale"
   ],
   "spelling": [
     "lieutenant",
@@ -289,7 +294,12 @@
     "fahrenheit",
     "superfluous",
     "acquaintance",
-    "hypocrisy"
+    "hypocrisy",
+    "inoculate",
+    "supersede",
+    "apparent",
+    "exhilarate",
+    "cemetery"
   ],
   "posted_log": [
     "2026-11-10:afternoon",
@@ -319,6 +329,7 @@
     "2026-12-01:morning",
     "2026-12-02:afternoon",
     "2026-12-04:morning",
-    "2026-12-04:afternoon"
+    "2026-12-04:afternoon",
+    "2026-12-04:evening"
   ]
 }
