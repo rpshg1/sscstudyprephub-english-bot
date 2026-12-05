@@ -44,7 +44,12 @@
     "benevolent",
     "cogent",
     "despot",
-    "equivocal"
+    "equivocal",
+    "prodigal",
+    "lethargic",
+    "ostentatious",
+    "meticulous",
+    "reticent"
   ],
   "ows": [
     "misanthrope",
@@ -91,7 +96,12 @@
     "irreparable",
     "pedantic",
     "polytheist",
-    "equilibrium"
+    "equilibrium",
+    "ambidextrous",
+    "apostate",
+    "cannibal",
+    "optimist",
+    "somniloquist"
   ],
   "idioms": [
     "at one s wit s end",
@@ -330,6 +340,7 @@
     "2026-12-02:afternoon",
     "2026-12-04:morning",
     "2026-12-04:afternoon",
-    "2026-12-04:evening"
+    "2026-12-04:evening",
+    "2026-12-05:morning"
   ]
 }
