@@ -49,7 +49,12 @@
     "lethargic",
     "ostentatious",
     "meticulous",
-    "reticent"
+    "reticent",
+    "adroit",
+    "banal",
+    "curmudgeon",
+    "dormant",
+    "enervate"
   ],
   "ows": [
     "misanthrope",
@@ -101,7 +106,12 @@
     "apostate",
     "cannibal",
     "optimist",
-    "somniloquist"
+    "somniloquist",
+    "altruist",
+    "polygamy",
+    "inevitable",
+    "polyglot",
+    "oligarchy"
   ],
   "idioms": [
     "at one s wit s end",
@@ -352,6 +362,7 @@
     "2026-12-04:afternoon",
     "2026-12-04:evening",
     "2026-12-05:morning",
-    "2026-12-05:afternoon"
+    "2026-12-05:afternoon",
+    "2026-12-06:morning"
   ]
 }
