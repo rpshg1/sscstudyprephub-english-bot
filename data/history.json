@@ -312,7 +312,12 @@
     "aural | oral",
     "vain | vein",
     "grisly | grizzly",
-    "capital | capitol"
+    "capital | capitol",
+    "appraise | apprise",
+    "brake | break",
+    "dual | duel",
+    "pedal | peddle",
+    "pray | prey"
   ],
   "spelling": [
     "lieutenant",
@@ -359,7 +364,12 @@
     "inflammable",
     "idiosyncrasy",
     "effervescent",
-    "apostasy"
+    "apostasy",
+    "mischievous",
+    "pronunciation",
+    "sacrilegious",
+    "grievance",
+    "diarrhea"
   ],
   "posted_log": [
     "2026-11-10:afternoon",
@@ -396,6 +406,7 @@
     "2026-12-06:morning",
     "2026-12-06:afternoon",
     "2026-12-06:evening",
-    "2026-12-07:afternoon"
+    "2026-12-07:afternoon",
+    "2026-12-08:evening"
   ]
 }
