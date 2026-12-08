@@ -13,8 +13,8 @@ A **100% cloud-autonomous** Telegram bot pipeline powered by **GitHub Actions** 
 | **Evening** | `7:00 PM IST` | `28 13 * * *` / `evening_dose` | 5 Homonyms & Homophones + 5 Spelling Boosters |
 
 - **Zero Repeats**: Every posted item is saved to `data/history.json` and automatically committed back to GitHub so words never repeat.
-- **Exact-Time Delivery via `cron-job.org` (Recommended)**: GitHub Actions' native `schedule` cron queue frequently delays runs by 7–14 hours. Connecting free `cron-job.org` triggers to `workflow_dispatch` (or `repository_dispatch`) fires each workflow within **2 seconds** at **7:00 AM**, **1:00 PM**, and **7:00 PM IST**.
-- **Duplicate & Overnight Guard**: If an external webhook already posted a slot on time, any delayed GitHub `schedule` run later checks `data/history.json` (with overnight slot-date attribution) and skips cleanly. During quiet night hours (`10:30 PM – 6:30 AM IST`), late scheduled fallback posts are sent silently (`disable_notification=True`).
+- **Exact-Time Delivery via `cron-job.org` (Required for exact 7 AM / 1 PM / 7 PM IST)**: GitHub Actions' native `schedule` cron queue frequently delays runs by 7–14 hours. Connecting free `cron-job.org` triggers to `workflow_dispatch` (or `repository_dispatch`) fires each workflow within **2 seconds** at **7:00 AM**, **1:00 PM**, and **7:00 PM IST**.
+- **Time-of-Day Fallback for Delayed Schedules**: If a native GitHub `schedule` run is delayed (even to the next morning), it automatically adapts to the **current IST time and current IST date** (e.g., running in the morning posts `Morning Dose` with that same morning's date) and skips cleanly if already posted. During quiet night hours (`10:30 PM – 6:30 AM IST`), late scheduled posts are sent silently (`disable_notification=True`).
 
 ---
 

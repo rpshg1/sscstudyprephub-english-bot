@@ -17,10 +17,8 @@ from .history_store import (
 from .slots import (
     current_ist_now,
     is_quiet_hours_ist,
-    is_within_slot_window,
     resolve_catchup_slot,
     resolve_slot,
-    resolve_slot_target_datetime,
 )
 from .telegram_client import send_telegram_html
 
@@ -81,31 +79,25 @@ def run(args: argparse.Namespace) -> int:
     _configure_utf8_stdout()
 
     now_ist = current_ist_now()
+    date_iso = now_ist.strftime("%Y-%m-%d")
+    date_label = now_ist.strftime("%d %b %Y")
     history = load_history(args.history_file)
-    event_name = getattr(args, "event", "manual")
+    event_name = (getattr(args, "event", "manual") or "manual").strip().lower()
 
     if args.slot == "catchup":
-        date_iso = now_ist.strftime("%Y-%m-%d")
-        date_label = now_ist.strftime("%d %b %Y")
         spec = resolve_catchup_slot(history.get("posted_log", []), now_ist=now_ist)
         if spec is None:
             print(f"[Skip] No due unposted slot at {now_ist.strftime('%H:%M')} IST ({date_iso}).")
             return 0
     else:
-        spec = resolve_slot(args.slot, now_ist=now_ist)
-        target_dt = resolve_slot_target_datetime(spec.name, now_ist=now_ist, event_name=event_name)
-        date_iso = target_dt.strftime("%Y-%m-%d")
-        date_label = target_dt.strftime("%d %b %Y")
-
-        if target_dt.date() != now_ist.date():
+        # Scheduled crons delayed across time windows or midnight always adapt to
+        # the current IST time of day and same current IST date.
+        effective_slot = "auto" if event_name == "schedule" and not args.force else args.slot
+        spec = resolve_slot(effective_slot, now_ist=now_ist)
+        if effective_slot == "auto" and args.slot not in ("auto", spec.name):
             print(
-                f"[Notice] Delayed '{event_name}' run for '{spec.name}' arrived at "
-                f"{now_ist.strftime('%Y-%m-%d %I:%M %p')} IST; attributing to slot date {date_iso}."
-            )
-        elif event_name == "schedule" and not is_within_slot_window(spec.name, now_ist=now_ist):
-            print(
-                f"[Notice] Scheduled '{spec.name}' run arrived late at {now_ist.strftime('%I:%M %p')} IST; "
-                "posting missed slot instead of dropping it."
+                f"[Notice] Scheduled run originally queued for '{args.slot}' executed at "
+                f"{now_ist.strftime('%I:%M %p')} IST on {date_label}; adapting to '{spec.name}' dose."
             )
 
         if not args.dry_run and not args.force and already_posted_slot(history, date_iso, spec.name):

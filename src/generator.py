@@ -13,9 +13,10 @@ from .slots import ITEMS_PER_CATEGORY, SlotSpec
 DEFAULT_MODEL = "gemini-3.8-flash"
 FALLBACK_MODELS: Tuple[str, ...] = (
     "gemini-3.8-flash",
+    "gemini-3.6-flash",
     "gemini-3.5-flash-lite",
     "gemini-3.1-flash-lite",
-    "gemini-4-argon",
+    "gemini-4-hydrogen",
 )
 MAX_EXCLUSION_ITEMS = 400
 
@@ -82,22 +83,25 @@ def _default_invoke_gemini(spec: SlotSpec, prompt: str, model: str) -> BaseModel
     client = genai.Client(
         api_key=api_key,
         http_options=types.HttpOptions(
-            timeout=45_000,
+            timeout=30_000,
             retry_options=types.HttpRetryOptions(
-                attempts=2,
-                initial_delay=1.0,
-                max_delay=4.0,
+                attempts=1,
             ),
         ),
     )
+    config_kwargs = dict(
+        system_instruction=SYSTEM_INSTRUCTION,
+        response_mime_type="application/json",
+        response_schema=spec.schema,
+    )
+    if model.startswith(("gemini-3", "gemini-4")):
+        config_kwargs["thinking_config"] = types.ThinkingConfig(
+            thinking_level=types.ThinkingLevel.LOW
+        )
     response = client.models.generate_content(
         model=model,
         contents=prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_INSTRUCTION,
-            response_mime_type="application/json",
-            response_schema=spec.schema,
-        ),
+        config=types.GenerateContentConfig(**config_kwargs),
     )
     if response.parsed is not None:
         if isinstance(response.parsed, spec.schema):
@@ -112,8 +116,8 @@ def generate_unique_post(
     spec: SlotSpec,
     history: dict,
     model: str = DEFAULT_MODEL,
-    max_attempts: int = 3,
-    retry_delay: float = 5.0,
+    max_attempts: int = 2,
+    retry_delay: float = 3.0,
     invoker: Optional[Callable[[SlotSpec, str, str], BaseModel]] = None,
 ) -> BaseModel:
     """Generate a slot post with automatic model fallback and deduplication."""

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: 'Post even if afternoon slot already posted for target date'
+        description: 'Post even if afternoon slot already posted today'
         required: false
         default: false
         type: boolean
@@ -25,7 +25,7 @@ permissions:
 jobs:
   post-afternoon:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 7
 
     steps:
       - name: Checkout Latest Main
@@ -44,7 +44,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Generate and Post Afternoon Dose
+      - name: Generate and Post Dose
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID != '' && secrets.TELEGRAM_CHAT_ID || '@sscstudyprephub' }}
@@ -52,7 +52,11 @@ jobs:
           GITHUB_EVENT_NAME: ${{ github.event_name }}
           FORCE_RUN: ${{ inputs.force == true && 'true' || 'false' }}
         run: |
-          FLAGS=(--slot afternoon --event "${GITHUB_EVENT_NAME}")
+          if [ "${GITHUB_EVENT_NAME}" = "schedule" ]; then
+            FLAGS=(--slot auto --event "${GITHUB_EVENT_NAME}")
+          else
+            FLAGS=(--slot afternoon --event "${GITHUB_EVENT_NAME}")
+          fi
           if [ "${FORCE_RUN}" = "true" ]; then
             FLAGS+=(--force)
           fi
@@ -68,7 +72,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/history.json
-            git commit -m "chore: update posted English history (afternoon) [skip ci]"
+            git commit -m "chore: update posted English history (${GITHUB_EVENT_NAME}) [skip ci]"
             for attempt in 1 2 3; do
               if git pull --rebase origin main && git push origin HEAD:main; then
                 exit 0

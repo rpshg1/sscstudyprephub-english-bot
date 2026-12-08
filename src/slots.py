@@ -80,7 +80,7 @@ def resolve_slot(requested: str = "auto", now_ist: datetime | None = None) -> Sl
     minutes = dt.hour * 60 + dt.minute
     if minutes < 11 * 60 + 30:
         return SLOT_SPECS["morning"]
-    if minutes < 17 * 60:
+    if minutes < 17 * 60 + 30:
         return SLOT_SPECS["afternoon"]
     return SLOT_SPECS["evening"]
 
@@ -90,13 +90,6 @@ SLOT_WINDOWS: Dict[str, Tuple[int, int]] = {
     "morning": (6 * 60 + 30, 9 * 60 + 30),     # 6:30 AM to 9:30 AM IST (Target 7:00 AM)
     "afternoon": (12 * 60 + 30, 15 * 60 + 30), # 12:30 PM to 3:30 PM IST (Target 1:00 PM)
     "evening": (18 * 60 + 30, 21 * 60 + 30),   # 6:30 PM to 9:30 PM IST (Target 7:00 PM)
-}
-
-# Cutoff minute in IST before which a delayed GitHub `schedule` run belongs to yesterday's IST date.
-SCHEDULE_ROLLOVER_CUTOFF_MINS: Dict[str, int] = {
-    "morning": 5 * 60,    # before 05:00 AM IST -> yesterday's morning slot
-    "afternoon": 7 * 60,  # before 07:00 AM IST -> yesterday's afternoon slot
-    "evening": 12 * 60,   # before 12:00 PM IST -> yesterday's evening slot
 }
 
 
@@ -115,27 +108,6 @@ def is_quiet_hours_ist(now_ist: datetime | None = None) -> bool:
     dt = now_ist or current_ist_now()
     cur_mins = dt.hour * 60 + dt.minute
     return cur_mins >= 22 * 60 + 30 or cur_mins < 6 * 60 + 30
-
-
-def resolve_slot_target_datetime(
-    slot_name: str,
-    now_ist: datetime | None = None,
-    event_name: str = "manual",
-) -> datetime:
-    """Resolve the logical IST date for a slot run.
-
-    GitHub `schedule` runs are frequently delayed by 7-14 hours, pushing evening or
-    afternoon jobs past midnight IST. Attributing early-morning `schedule` arrivals to
-    yesterday prevents stealing the next day's slot while still delivering missed posts.
-    """
-    dt = now_ist or current_ist_now()
-    if (event_name or "").strip().lower() != "schedule":
-        return dt
-
-    cutoff = SCHEDULE_ROLLOVER_CUTOFF_MINS.get(slot_name)
-    if cutoff is not None and (dt.hour * 60 + dt.minute) < cutoff:
-        return dt - timedelta(days=1)
-    return dt
 
 
 CATCHUP_WINDOWS: Tuple[Tuple[int, int, str], ...] = (

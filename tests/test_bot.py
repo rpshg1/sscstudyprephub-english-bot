@@ -8,7 +8,7 @@ from unittest.mock import MagicMock, patch
 import requests
 
 from src.formatter import format_post_html, split_telegram_message
-from src.generator import MissingApiKeyError, generate_unique_post
+from src.generator import MissingApiKeyError, build_model_chain, generate_unique_post
 from src.history_store import (
     already_posted_slot,
     empty_history,
@@ -35,7 +35,6 @@ from src.slots import (
     is_within_slot_window,
     resolve_catchup_slot,
     resolve_slot,
-    resolve_slot_target_datetime,
 )
 from src.telegram_client import send_telegram_html
 
@@ -111,7 +110,10 @@ def _sample_evening() -> EveningPost:
 class BotTests(unittest.TestCase):
     def test_slot_resolution_by_ist_time(self) -> None:
         self.assertEqual(resolve_slot("auto", datetime(2026, 11, 10, 7, 0, tzinfo=IST)).name, "morning")
-        self.assertEqual(resolve_slot("auto", datetime(2026, 11, 10, 13, 0, tzinfo=IST)).name, "afternoon")
+        self.assertEqual(resolve_slot("auto", datetime(2026, 11, 10, 11, 29, tzinfo=IST)).name, "morning")
+        self.assertEqual(resolve_slot("auto", datetime(2026, 11, 10, 11, 30, tzinfo=IST)).name, "afternoon")
+        self.assertEqual(resolve_slot("auto", datetime(2026, 11, 10, 17, 29, tzinfo=IST)).name, "afternoon")
+        self.assertEqual(resolve_slot("auto", datetime(2026, 11, 10, 17, 30, tzinfo=IST)).name, "evening")
         self.assertEqual(resolve_slot("auto", datetime(2026, 11, 10, 19, 0, tzinfo=IST)).name, "evening")
         self.assertEqual(resolve_slot("evening", datetime(2026, 11, 10, 7, 0, tzinfo=IST)).name, "evening")
 
@@ -128,38 +130,16 @@ class BotTests(unittest.TestCase):
         self.assertTrue(is_within_slot_window("evening", datetime(2026, 11, 10, 19, 0, tzinfo=IST)))
         self.assertFalse(is_within_slot_window("evening", datetime(2026, 11, 10, 22, 0, tzinfo=IST)))
 
-    def test_quiet_hours_and_target_date_rollover(self) -> None:
+    def test_quiet_hours_ist(self) -> None:
         self.assertTrue(is_quiet_hours_ist(datetime(2026, 12, 1, 2, 30, tzinfo=IST)))
         self.assertTrue(is_quiet_hours_ist(datetime(2026, 12, 1, 23, 0, tzinfo=IST)))
         self.assertFalse(is_quiet_hours_ist(datetime(2026, 12, 1, 7, 0, tzinfo=IST)))
         self.assertFalse(is_quiet_hours_ist(datetime(2026, 12, 1, 21, 56, tzinfo=IST)))
 
-        # Scheduled evening arriving next morning at 03:00 AM or 09:29 AM attributes to yesterday
-        early_morning = datetime(2026, 12, 1, 3, 0, tzinfo=IST)
-        late_morning = datetime(2026, 12, 1, 9, 29, tzinfo=IST)
-        self.assertEqual(
-            resolve_slot_target_datetime("evening", early_morning, "schedule").strftime("%Y-%m-%d"),
-            "2026-11-30",
-        )
-        self.assertEqual(
-            resolve_slot_target_datetime("evening", late_morning, "schedule").strftime("%Y-%m-%d"),
-            "2026-11-30",
-        )
-        # Scheduled afternoon arriving at 01:54 AM IST attributes to yesterday
-        self.assertEqual(
-            resolve_slot_target_datetime("afternoon", datetime(2026, 12, 1, 1, 54, tzinfo=IST), "schedule").strftime("%Y-%m-%d"),
-            "2026-11-30",
-        )
-        # Non-schedule dispatch always uses today's IST date
-        self.assertEqual(
-            resolve_slot_target_datetime("evening", late_morning, "workflow_dispatch").strftime("%Y-%m-%d"),
-            "2026-12-01",
-        )
-
     @patch("src.main.send_telegram_html")
     @patch("src.main.generate_unique_post")
     @patch("src.main.current_ist_now")
-    def test_delayed_schedule_and_manual_dispatch_both_post_safely(
+    def test_delayed_schedule_adapts_to_current_ist_time_and_same_date(
         self,
         mock_now: MagicMock,
         mock_gen: MagicMock,
@@ -170,17 +150,72 @@ class BotTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             hist_path = Path(tmp) / "history.json"
 
-            # 1) Delayed morning schedule at 2:30 PM IST still posts (not blocked)
-            mock_now.return_value = datetime(2026, 11, 10, 14, 30, tzinfo=IST)
+            # 1) Yesterday's delayed evening cron arriving next morning at 08:33 AM IST
+            # must post Morning Dose with THAT SAME morning date (2026-12-08)
+            mock_now.return_value = datetime(2026, 12, 8, 8, 33, tzinfo=IST)
             mock_gen.return_value = _sample_morning()
-            code = run(parse_args(["--slot", "morning", "--event", "schedule", "--history-file", str(hist_path)]))
+            code = run(parse_args(["--slot", "evening", "--event", "schedule", "--history-file", str(hist_path)]))
             self.assertEqual(code, 0)
             self.assertEqual(mock_send.call_count, 1)
             self.assertFalse(mock_send.call_args.kwargs.get("silent", False))
-            self.assertTrue(already_posted_slot(load_history(hist_path), "2026-11-10", "morning"))
+            sent_html = mock_send.call_args.args[0]
+            self.assertIn("Morning Dose", sent_html)
+            self.assertIn("08 Dec 2026", sent_html)
+            self.assertTrue(already_posted_slot(load_history(hist_path), "2026-12-08", "morning"))
 
-            # 2) Manual workflow_dispatch outside window at 9:56 PM IST posts without requiring --force
-            mock_now.return_value = datetime(2026, 11, 10, 21, 56, tzinfo=IST)
+            # 2) Delayed morning cron arriving at 02:33 PM IST posts Afternoon Dose on same date
+            mock_now.return_value = datetime(2026, 12, 8, 14, 33, tzinfo=IST)
+            mock_gen.return_value = _sample_afternoon()
+            code = run(parse_args(["--slot", "morning", "--event", "schedule", "--history-file", str(hist_path)]))
+            self.assertEqual(code, 0)
+            self.assertEqual(mock_send.call_count, 2)
+            sent_html = mock_send.call_args.args[0]
+            self.assertIn("Afternoon Dose", sent_html)
+            self.assertIn("08 Dec 2026", sent_html)
+            self.assertTrue(already_posted_slot(load_history(hist_path), "2026-12-08", "afternoon"))
+
+            # 3) Delayed afternoon cron arriving at 09:58 PM IST posts Evening Dose on same date
+            mock_now.return_value = datetime(2026, 12, 8, 21, 58, tzinfo=IST)
+            mock_gen.return_value = _sample_evening()
+            code = run(parse_args(["--slot", "afternoon", "--event", "schedule", "--history-file", str(hist_path)]))
+            self.assertEqual(code, 0)
+            self.assertEqual(mock_send.call_count, 3)
+            sent_html = mock_send.call_args.args[0]
+            self.assertIn("Evening Dose", sent_html)
+            self.assertIn("08 Dec 2026", sent_html)
+            self.assertTrue(already_posted_slot(load_history(hist_path), "2026-12-08", "evening"))
+
+            # 4) Another delayed schedule in same evening window skips cleanly without duplicate
+            mock_now.return_value = datetime(2026, 12, 8, 22, 15, tzinfo=IST)
+            code = run(parse_args(["--slot", "auto", "--event", "schedule", "--history-file", str(hist_path)]))
+            self.assertEqual(code, 0)
+            self.assertEqual(mock_send.call_count, 3)
+
+    @patch("src.main.send_telegram_html")
+    @patch("src.main.generate_unique_post")
+    @patch("src.main.current_ist_now")
+    def test_early_morning_schedule_posts_silently_and_manual_dispatch_uses_requested_slot(
+        self,
+        mock_now: MagicMock,
+        mock_gen: MagicMock,
+        mock_send: MagicMock,
+    ) -> None:
+        mock_send.return_value = [{"ok": True}]
+
+        with TemporaryDirectory() as tmp:
+            hist_path = Path(tmp) / "history.json"
+            # Delayed schedule at 02:24 AM IST posts Morning Dose silently for same current date
+            mock_now.return_value = datetime(2026, 12, 8, 2, 24, tzinfo=IST)
+            mock_gen.return_value = _sample_morning()
+            code = run(parse_args(["--slot", "auto", "--event", "schedule", "--history-file", str(hist_path)]))
+            self.assertEqual(code, 0)
+            self.assertEqual(mock_send.call_count, 1)
+            self.assertTrue(mock_send.call_args.kwargs.get("silent"))
+            self.assertIn("Morning Dose", mock_send.call_args.args[0])
+            self.assertIn("08 Dec 2026", mock_send.call_args.args[0])
+
+            # Manual workflow_dispatch at 10:15 PM IST honors explicit --slot evening (and same date)
+            mock_now.return_value = datetime(2026, 12, 8, 22, 15, tzinfo=IST)
             mock_gen.return_value = _sample_evening()
             code = run(
                 parse_args(["--slot", "evening", "--event", "workflow_dispatch", "--history-file", str(hist_path)])
@@ -188,37 +223,8 @@ class BotTests(unittest.TestCase):
             self.assertEqual(code, 0)
             self.assertEqual(mock_send.call_count, 2)
             self.assertFalse(mock_send.call_args.kwargs.get("silent", False))
-            self.assertTrue(already_posted_slot(load_history(hist_path), "2026-11-10", "evening"))
-
-            # 3) Delayed overnight schedule for Nov 10 evening arriving on Nov 11 at 03:00 AM IST skips safely
-            mock_now.return_value = datetime(2026, 11, 11, 3, 0, tzinfo=IST)
-            code = run(parse_args(["--slot", "evening", "--event", "schedule", "--history-file", str(hist_path)]))
-            self.assertEqual(code, 0)
-            self.assertEqual(mock_send.call_count, 2)
-
-    @patch("src.main.send_telegram_html")
-    @patch("src.main.generate_unique_post")
-    @patch("src.main.current_ist_now")
-    def test_overnight_delayed_evening_posts_silently_for_yesterday_without_blocking_today(
-        self,
-        mock_now: MagicMock,
-        mock_gen: MagicMock,
-        mock_send: MagicMock,
-    ) -> None:
-        mock_send.return_value = [{"ok": True}]
-        mock_gen.return_value = _sample_evening()
-
-        with TemporaryDirectory() as tmp:
-            hist_path = Path(tmp) / "history.json"
-            # Nov 10 evening cron delayed until Nov 11 03:00 AM IST -> silent post for 2026-11-10
-            mock_now.return_value = datetime(2026, 11, 11, 3, 0, tzinfo=IST)
-            code = run(parse_args(["--slot", "evening", "--event", "schedule", "--history-file", str(hist_path)]))
-            self.assertEqual(code, 0)
-            self.assertEqual(mock_send.call_count, 1)
-            self.assertTrue(mock_send.call_args.kwargs.get("silent"))
-            loaded = load_history(hist_path)
-            self.assertTrue(already_posted_slot(loaded, "2026-11-10", "evening"))
-            self.assertFalse(already_posted_slot(loaded, "2026-11-11", "evening"))
+            self.assertIn("Evening Dose", mock_send.call_args.args[0])
+            self.assertIn("08 Dec 2026", mock_send.call_args.args[0])
 
     def test_homonym_symmetry_normalization(self) -> None:
         self.assertEqual(
@@ -269,8 +275,11 @@ class BotTests(unittest.TestCase):
         result = generate_unique_post(
             resolve_slot("evening"), hist, retry_delay=0.0, invoker=flaky_invoker
         )
-        self.assertEqual(tried_models, ["gemini-3.8-flash", "gemini-3.5-flash-lite"])
+        self.assertEqual(tried_models, ["gemini-3.8-flash", "gemini-3.6-flash"])
         self.assertEqual(len(result.homonyms), 5)
+        chain = build_model_chain("gemini-3.8-flash")
+        self.assertNotIn("gemini-4-argon", chain)
+        self.assertIn("gemini-4-hydrogen", chain)
 
     def test_generator_fails_fast_on_missing_or_invalid_api_key(self) -> None:
         calls = {"count": 0}
