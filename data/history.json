@@ -228,7 +228,12 @@
     "a bolt from the blue",
     "barking up the wrong tree",
     "to nip in the bud",
-    "to take the bull by the horns"
+    "to take the bull by the horns",
+    "to kick up a row",
+    "a hornet s nest",
+    "to burn a hole in one s pocket",
+    "to take to one s heels",
+    "to bite the dust"
   ],
   "syn_ant": [
     "diligent",
@@ -315,7 +320,12 @@
     "nefarious",
     "lethargic",
     "acquitted",
-    "impetuous"
+    "impetuous",
+    "altruistic",
+    "puerile",
+    "recalcitrant",
+    "supercilious",
+    "veracity"
   ],
   "homonyms": [
     "access | excess",
@@ -484,6 +494,7 @@
     "2026-12-10:morning",
     "2026-12-10:afternoon",
     "2026-12-10:evening",
-    "2026-12-11:morning"
+    "2026-12-11:morning",
+    "2026-12-11:afternoon"
   ]
 }
