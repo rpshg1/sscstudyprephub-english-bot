@@ -64,7 +64,12 @@
     "ubiquitous",
     "vindictive",
     "pragmatic",
-    "sycophant"
+    "sycophant",
+    "nefarious",
+    "surreptitious",
+    "parsimonious",
+    "trepidation",
+    "vociferous"
   ],
   "ows": [
     "misanthrope",
@@ -131,7 +136,12 @@
     "autocracy",
     "cynic",
     "omnipotent",
-    "posthumous"
+    "posthumous",
+    "philistine",
+    "pediatrician",
+    "archives",
+    "lexicographer",
+    "claustrophobia"
   ],
   "idioms": [
     "at one s wit s end",
@@ -473,6 +483,7 @@
     "2026-12-09:evening",
     "2026-12-10:morning",
     "2026-12-10:afternoon",
-    "2026-12-10:evening"
+    "2026-12-10:evening",
+    "2026-12-11:morning"
   ]
 }
