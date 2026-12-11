@@ -387,7 +387,12 @@
     "amiable | amicable",
     "collision | collusion",
     "deprecate | depreciate",
-    "emigrant | immigrant"
+    "emigrant | immigrant",
+    "breach | breech",
+    "cymbal | symbol",
+    "fallow | follow",
+    "hoary | hurry",
+    "sheath | sheathe"
   ],
   "spelling": [
     "lieutenant",
@@ -449,7 +454,12 @@
     "cacophony",
     "diphtheria",
     "hygienic",
-    "prerogative"
+    "prerogative",
+    "dumbbell",
+    "coliseum",
+    "restaurateur",
+    "seize",
+    "vaccinate"
   ],
   "posted_log": [
     "2026-11-10:afternoon",
@@ -495,6 +505,7 @@
     "2026-12-10:afternoon",
     "2026-12-10:evening",
     "2026-12-11:morning",
-    "2026-12-11:afternoon"
+    "2026-12-11:afternoon",
+    "2026-12-11:evening"
   ]
 }
