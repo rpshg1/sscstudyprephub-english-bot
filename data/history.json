@@ -437,7 +437,12 @@
     "climactic | climatic",
     "vial | vile",
     "acquiesce | aqueous",
-    "casual | causal"
+    "casual | causal",
+    "bridal | bridle",
+    "marital | martial",
+    "palate | palette",
+    "prescribe | proscribe",
+    "born | borne"
   ],
   "spelling": [
     "lieutenant",
@@ -509,7 +514,12 @@
     "dilemma",
     "convalesce",
     "rendezvous",
-    "interlocutor"
+    "interlocutor",
+    "camaraderie",
+    "chauvinism",
+    "ecstasy",
+    "fluorescent",
+    "playwright"
   ],
   "posted_log": [
     "2026-11-10:afternoon",
@@ -561,6 +571,7 @@
     "2026-12-12:afternoon",
     "2026-12-12:evening",
     "2026-12-13:morning",
-    "2026-12-13:afternoon"
+    "2026-12-13:afternoon",
+    "2026-12-13:evening"
   ]
 }
