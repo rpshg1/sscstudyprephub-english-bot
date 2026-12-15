@@ -84,7 +84,12 @@
     "bellicose",
     "celerity",
     "dearth",
-    "emulate"
+    "emulate",
+    "feign",
+    "garrulous",
+    "impudent",
+    "pernicious",
+    "superfluous"
   ],
   "ows": [
     "misanthrope",
@@ -171,7 +176,12 @@
     "epicure",
     "abjurer",
     "emetic",
-    "ornithology"
+    "ornithology",
+    "bookworm",
+    "noctambulist",
+    "soliloquy",
+    "anthropophagus",
+    "repository"
   ],
   "idioms": [
     "at one s wit s end",
@@ -594,6 +604,7 @@
     "2026-12-13:afternoon",
     "2026-12-13:evening",
     "2026-12-14:morning",
-    "2026-12-14:afternoon"
+    "2026-12-14:afternoon",
+    "2026-12-15:morning"
   ]
 }
