@@ -89,7 +89,12 @@
     "garrulous",
     "impudent",
     "pernicious",
-    "superfluous"
+    "superfluous",
+    "ambivalent",
+    "complacent",
+    "disparage",
+    "exacerbate",
+    "fickle"
   ],
   "ows": [
     "misanthrope",
@@ -181,7 +186,12 @@
     "noctambulist",
     "soliloquy",
     "anthropophagus",
-    "repository"
+    "repository",
+    "aristocracy",
+    "misogamist",
+    "morgue",
+    "archaeology",
+    "fatalist"
   ],
   "idioms": [
     "at one s wit s end",
@@ -627,6 +637,7 @@
     "2026-12-14:afternoon",
     "2026-12-15:morning",
     "2026-12-15:afternoon",
-    "2026-12-15:evening"
+    "2026-12-15:evening",
+    "2026-12-16:morning"
   ]
 }
