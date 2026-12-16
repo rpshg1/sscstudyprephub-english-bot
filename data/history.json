@@ -507,7 +507,12 @@
     "decent | descent",
     "retch | wretch",
     "sleight | slight",
-    "loath | loathe"
+    "loath | loathe",
+    "allude | elude",
+    "cannon | canon",
+    "defer | differ",
+    "flair | flare",
+    "medal | meddle"
   ],
   "spelling": [
     "lieutenant",
@@ -589,7 +594,12 @@
     "parliament",
     "indictment",
     "consensus",
-    "dilettante"
+    "dilettante",
+    "bourgeoisie",
+    "chameleon",
+    "etiquette",
+    "hemorrhage",
+    "silhouette"
   ],
   "posted_log": [
     "2026-11-10:afternoon",
@@ -649,6 +659,7 @@
     "2026-12-15:afternoon",
     "2026-12-15:evening",
     "2026-12-16:morning",
-    "2026-12-16:afternoon"
+    "2026-12-16:afternoon",
+    "2026-12-16:evening"
   ]
 }
