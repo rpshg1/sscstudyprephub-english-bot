@@ -94,7 +94,12 @@
     "complacent",
     "disparage",
     "exacerbate",
-    "fickle"
+    "fickle",
+    "aberrant",
+    "cogitate",
+    "hackneyed",
+    "inchoate",
+    "recalcitrant"
   ],
   "ows": [
     "misanthrope",
@@ -191,7 +196,12 @@
     "misogamist",
     "morgue",
     "archaeology",
-    "fatalist"
+    "fatalist",
+    "abnegator",
+    "bibliomaniac",
+    "chortographer",
+    "stegophobia",
+    "defaulter"
   ],
   "idioms": [
     "at one s wit s end",
@@ -660,6 +670,7 @@
     "2026-12-15:evening",
     "2026-12-16:morning",
     "2026-12-16:afternoon",
-    "2026-12-16:evening"
+    "2026-12-16:evening",
+    "2026-12-17:morning"
   ]
 }
