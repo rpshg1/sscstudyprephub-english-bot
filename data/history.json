@@ -303,7 +303,12 @@
     "to foot the bill",
     "to push the envelope",
     "to pull rank",
-    "to miss the mark"
+    "to miss the mark",
+    "to bell the cat",
+    "to be in a fix",
+    "to harp on the same string",
+    "to paint the town red",
+    "to pay lip service"
   ],
   "syn_ant": [
     "diligent",
@@ -415,7 +420,12 @@
     "servile",
     "quell",
     "pensive",
-    "lucid"
+    "lucid",
+    "ascetic",
+    "banal",
+    "culpable",
+    "despondent",
+    "exuberant"
   ],
   "homonyms": [
     "access | excess",
@@ -638,6 +648,7 @@
     "2026-12-15:morning",
     "2026-12-15:afternoon",
     "2026-12-15:evening",
-    "2026-12-16:morning"
+    "2026-12-16:morning",
+    "2026-12-16:afternoon"
   ]
 }
