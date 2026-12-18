@@ -552,7 +552,12 @@
     "cannon | canon",
     "defer | differ",
     "flair | flare",
-    "medal | meddle"
+    "medal | meddle",
+    "draught | drought",
+    "foul | fowl",
+    "pole | poll",
+    "role | roll",
+    "yoke | yolk"
   ],
   "spelling": [
     "lieutenant",
@@ -639,7 +644,12 @@
     "chameleon",
     "etiquette",
     "hemorrhage",
-    "silhouette"
+    "silhouette",
+    "liaison",
+    "unnecessary",
+    "aggression",
+    "gauge",
+    "mnemonic"
   ],
   "posted_log": [
     "2026-11-10:afternoon",
@@ -704,6 +714,7 @@
     "2026-12-17:morning",
     "2026-12-17:afternoon",
     "2026-12-18:morning",
-    "2026-12-18:afternoon"
+    "2026-12-18:afternoon",
+    "2026-12-18:evening"
   ]
 }
