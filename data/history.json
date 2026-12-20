@@ -109,7 +109,12 @@
     "nefandous",
     "petulant",
     "scintillating",
-    "voracious"
+    "voracious",
+    "enigma",
+    "fervid",
+    "indolent",
+    "knavish",
+    "pliant"
   ],
   "ows": [
     "misanthrope",
@@ -221,7 +226,12 @@
     "ophthalmologist",
     "footman",
     "kakistocracy",
-    "acrophobia"
+    "acrophobia",
+    "calligraphy",
+    "equestrian",
+    "vandal",
+    "bibliophobia",
+    "hagiography"
   ],
   "idioms": [
     "at one s wit s end",
@@ -748,6 +758,7 @@
     "2026-12-18:evening",
     "2026-12-19:morning",
     "2026-12-19:afternoon",
-    "2026-12-19:evening"
+    "2026-12-19:evening",
+    "2026-12-20:morning"
   ]
 }
