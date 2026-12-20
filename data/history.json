@@ -602,7 +602,12 @@
     "bail | bale",
     "check | cheque",
     "die | dye",
-    "heal | heel"
+    "heal | heel",
+    "faze | phase",
+    "pore | pour",
+    "cue | queue",
+    "base | bass",
+    "rain | reign"
   ],
   "spelling": [
     "lieutenant",
@@ -699,7 +704,12 @@
     "receive",
     "calendar",
     "definite",
-    "occasion"
+    "occasion",
+    "superintendent",
+    "garrulous",
+    "ebullient",
+    "onomatopoeia",
+    "phlegm"
   ],
   "posted_log": [
     "2026-11-10:afternoon",
@@ -770,6 +780,7 @@
     "2026-12-19:afternoon",
     "2026-12-19:evening",
     "2026-12-20:morning",
-    "2026-12-20:afternoon"
+    "2026-12-20:afternoon",
+    "2026-12-20:evening"
   ]
 }
