@@ -627,7 +627,12 @@
     "pore | pour",
     "cue | queue",
     "base | bass",
-    "rain | reign"
+    "rain | reign",
+    "moral | morale",
+    "whither | wither",
+    "peek | pique",
+    "profit | prophet",
+    "wreak | wreck"
   ],
   "spelling": [
     "lieutenant",
@@ -729,7 +734,12 @@
     "garrulous",
     "ebullient",
     "onomatopoeia",
-    "phlegm"
+    "phlegm",
+    "kaleidoscope",
+    "nuisance",
+    "asphyxiation",
+    "desperate",
+    "fuchsia"
   ],
   "posted_log": [
     "2026-11-10:afternoon",
@@ -803,6 +813,7 @@
     "2026-12-20:afternoon",
     "2026-12-20:evening",
     "2026-12-21:morning",
-    "2026-12-21:afternoon"
+    "2026-12-21:afternoon",
+    "2026-12-21:evening"
   ]
 }
