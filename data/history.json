@@ -114,7 +114,12 @@
     "fervid",
     "indolent",
     "knavish",
-    "pliant"
+    "pliant",
+    "amenable",
+    "brazen",
+    "censure",
+    "dissipate",
+    "empathy"
   ],
   "ows": [
     "misanthrope",
@@ -231,7 +236,12 @@
     "equestrian",
     "vandal",
     "bibliophobia",
-    "hagiography"
+    "hagiography",
+    "emigrant",
+    "immigrant",
+    "eulogy",
+    "democracy",
+    "omnipresent"
   ],
   "idioms": [
     "at one s wit s end",
@@ -781,6 +791,7 @@
     "2026-12-19:evening",
     "2026-12-20:morning",
     "2026-12-20:afternoon",
-    "2026-12-20:evening"
+    "2026-12-20:evening",
+    "2026-12-21:morning"
   ]
 }
