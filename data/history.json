@@ -652,7 +652,12 @@
     "whither | wither",
     "peek | pique",
     "profit | prophet",
-    "wreak | wreck"
+    "wreak | wreck",
+    "aisle | isle",
+    "allowed | aloud",
+    "creak | creek",
+    "miner | minor",
+    "maize | maze"
   ],
   "spelling": [
     "lieutenant",
@@ -759,7 +764,12 @@
     "nuisance",
     "asphyxiation",
     "desperate",
-    "fuchsia"
+    "fuchsia",
+    "accompaniment",
+    "weird",
+    "colonel",
+    "receipt",
+    "schedule"
   ],
   "posted_log": [
     "2026-11-10:afternoon",
@@ -836,6 +846,7 @@
     "2026-12-21:afternoon",
     "2026-12-21:evening",
     "2026-12-22:morning",
-    "2026-12-22:afternoon"
+    "2026-12-22:afternoon",
+    "2026-12-22:evening"
   ]
 }
