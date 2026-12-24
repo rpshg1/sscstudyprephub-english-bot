@@ -702,7 +702,12 @@
     "historic | historical",
     "tortuous | torturous",
     "sensual | sensuous",
-    "momentary | momentous"
+    "momentary | momentous",
+    "bait | bate",
+    "gore | gower",
+    "hale | haul",
+    "knave | nave",
+    "peal | peel"
   ],
   "spelling": [
     "lieutenant",
@@ -819,7 +824,12 @@
     "dissipate",
     "resuscitate",
     "inseparable",
-    "disappear"
+    "disappear",
+    "archaeology",
+    "chrysanthemum",
+    "incorrigible",
+    "prototypical",
+    "veterinary"
   ],
   "posted_log": [
     "2026-11-10:afternoon",
@@ -902,6 +912,7 @@
     "2026-12-23:afternoon",
     "2026-12-23:evening",
     "2026-12-24:morning",
-    "2026-12-24:afternoon"
+    "2026-12-24:afternoon",
+    "2026-12-24:evening"
   ]
 }
