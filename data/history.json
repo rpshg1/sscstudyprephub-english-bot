@@ -438,7 +438,12 @@
     "to hold a brief for",
     "to jump the gun",
     "to plough the sands",
-    "to keep at arm s length"
+    "to keep at arm s length",
+    "against the clock",
+    "throw a monkey wrench",
+    "a flash in the pan",
+    "hold your horses",
+    "back to the drawing board"
   ],
   "syn_ant": [
     "diligent",
@@ -595,7 +600,12 @@
     "evanescent",
     "infallible",
     "prosaic",
-    "assuage"
+    "assuage",
+    "vitiate",
+    "surreptitious",
+    "innocuous",
+    "garrulous",
+    "penury"
   ],
   "homonyms": [
     "access | excess",
@@ -924,6 +934,7 @@
     "2026-12-24:morning",
     "2026-12-24:afternoon",
     "2026-12-24:evening",
-    "2026-12-25:morning"
+    "2026-12-25:morning",
+    "2026-12-25:afternoon"
   ]
 }
