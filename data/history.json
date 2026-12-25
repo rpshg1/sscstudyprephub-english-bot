@@ -727,7 +727,12 @@
     "gore | gower",
     "hale | haul",
     "knave | nave",
-    "peal | peel"
+    "peal | peel",
+    "assault | assay",
+    "broach | brooch",
+    "clemch | clinch",
+    "defuse | diffuse",
+    "gild | guild"
   ],
   "spelling": [
     "lieutenant",
@@ -849,7 +854,12 @@
     "chrysanthemum",
     "incorrigible",
     "prototypical",
-    "veterinary"
+    "veterinary",
+    "archivist",
+    "cataclysm",
+    "equanimity",
+    "hemisphere",
+    "plausible"
   ],
   "posted_log": [
     "2026-11-10:afternoon",
@@ -935,6 +945,7 @@
     "2026-12-24:afternoon",
     "2026-12-24:evening",
     "2026-12-25:morning",
-    "2026-12-25:afternoon"
+    "2026-12-25:afternoon",
+    "2026-12-25:evening"
   ]
 }
