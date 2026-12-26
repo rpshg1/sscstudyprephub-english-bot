@@ -453,7 +453,12 @@
     "throw a monkey wrench",
     "a flash in the pan",
     "hold your horses",
-    "back to the drawing board"
+    "back to the drawing board",
+    "to cast pearls before swine",
+    "to set the thames on fire",
+    "to look for a needle in a haystack",
+    "to hit below the belt",
+    "to make heads or tails of"
   ],
   "syn_ant": [
     "diligent",
@@ -615,7 +620,12 @@
     "surreptitious",
     "innocuous",
     "garrulous",
-    "penury"
+    "penury",
+    "vagrant",
+    "abstruse",
+    "brevity",
+    "desultory",
+    "ignominious"
   ],
   "homonyms": [
     "access | excess",
@@ -957,6 +967,7 @@
     "2026-12-25:morning",
     "2026-12-25:afternoon",
     "2026-12-25:evening",
-    "2026-12-26:morning"
+    "2026-12-26:morning",
+    "2026-12-26:afternoon"
   ]
 }
