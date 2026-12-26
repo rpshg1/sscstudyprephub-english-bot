@@ -752,7 +752,12 @@
     "broach | brooch",
     "clemch | clinch",
     "defuse | diffuse",
-    "gild | guild"
+    "gild | guild",
+    "rest | wrest",
+    "cession | session",
+    "stair | stare",
+    "wait | weight",
+    "waist | waste"
   ],
   "spelling": [
     "lieutenant",
@@ -879,7 +884,12 @@
     "cataclysm",
     "equanimity",
     "hemisphere",
-    "plausible"
+    "plausible",
+    "supercilious",
+    "sovereignty",
+    "humorous",
+    "dissension",
+    "auspicious"
   ],
   "posted_log": [
     "2026-11-10:afternoon",
@@ -968,6 +978,7 @@
     "2026-12-25:afternoon",
     "2026-12-25:evening",
     "2026-12-26:morning",
-    "2026-12-26:afternoon"
+    "2026-12-26:afternoon",
+    "2026-12-26:evening"
   ]
 }
