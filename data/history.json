@@ -767,7 +767,12 @@
     "cession | session",
     "stair | stare",
     "wait | weight",
-    "waist | waste"
+    "waist | waste",
+    "bolder | boulder",
+    "flaunt | flout",
+    "incite | insight",
+    "fiscal | physical",
+    "persecute | prosecute"
   ],
   "spelling": [
     "lieutenant",
@@ -899,7 +904,12 @@
     "sovereignty",
     "humorous",
     "dissension",
-    "auspicious"
+    "auspicious",
+    "pusillanimous",
+    "ignominious",
+    "quiescent",
+    "vicissitude",
+    "assiduous"
   ],
   "posted_log": [
     "2026-11-10:afternoon",
@@ -990,6 +1000,7 @@
     "2026-12-26:morning",
     "2026-12-26:afternoon",
     "2026-12-26:evening",
-    "2026-12-27:afternoon"
+    "2026-12-27:afternoon",
+    "2026-12-27:evening"
   ]
 }
