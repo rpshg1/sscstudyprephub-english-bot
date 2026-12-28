@@ -792,7 +792,12 @@
     "flaunt | flout",
     "incite | insight",
     "fiscal | physical",
-    "persecute | prosecute"
+    "persecute | prosecute",
+    "addition | edition",
+    "stanch | staunch",
+    "amend | emend",
+    "faun | fawn",
+    "wet | whet"
   ],
   "spelling": [
     "lieutenant",
@@ -929,7 +934,12 @@
     "ignominious",
     "quiescent",
     "vicissitude",
-    "assiduous"
+    "assiduous",
+    "surreptitious",
+    "mellifluous",
+    "ephemeral",
+    "obeisance",
+    "misanthrope"
   ],
   "posted_log": [
     "2026-11-10:afternoon",
@@ -1023,6 +1033,7 @@
     "2026-12-27:afternoon",
     "2026-12-27:evening",
     "2026-12-28:morning",
-    "2026-12-28:afternoon"
+    "2026-12-28:afternoon",
+    "2026-12-28:evening"
   ]
 }
