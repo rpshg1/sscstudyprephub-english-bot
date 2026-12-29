@@ -817,7 +817,12 @@
     "stanch | staunch",
     "amend | emend",
     "faun | fawn",
-    "wet | whet"
+    "wet | whet",
+    "soar | sore",
+    "dyeing | dying",
+    "wain | wane",
+    "seam | seem",
+    "muscle | mussel"
   ],
   "spelling": [
     "lieutenant",
@@ -959,7 +964,12 @@
     "mellifluous",
     "ephemeral",
     "obeisance",
-    "misanthrope"
+    "misanthrope",
+    "exorbitant",
+    "pneumonia",
+    "rhapsody",
+    "inadvertent",
+    "hieroglyphics"
   ],
   "posted_log": [
     "2026-11-10:afternoon",
@@ -1056,6 +1066,7 @@
     "2026-12-28:afternoon",
     "2026-12-28:evening",
     "2026-12-29:morning",
-    "2026-12-29:afternoon"
+    "2026-12-29:afternoon",
+    "2026-12-29:evening"
   ]
 }
