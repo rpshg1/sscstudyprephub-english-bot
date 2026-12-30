@@ -842,7 +842,12 @@
     "dyeing | dying",
     "wain | wane",
     "seam | seem",
-    "muscle | mussel"
+    "muscle | mussel",
+    "caster | castor",
+    "hoarse | horse",
+    "impassable | impassible",
+    "sear | sere",
+    "who s | whose"
   ],
   "spelling": [
     "lieutenant",
@@ -989,7 +994,12 @@
     "pneumonia",
     "rhapsody",
     "inadvertent",
-    "hieroglyphics"
+    "hieroglyphics",
+    "minuscule",
+    "sergeant",
+    "propaganda",
+    "labyrinth",
+    "reference"
   ],
   "posted_log": [
     "2026-11-10:afternoon",
@@ -1089,6 +1099,7 @@
     "2026-12-29:afternoon",
     "2026-12-29:evening",
     "2026-12-30:morning",
-    "2026-12-30:afternoon"
+    "2026-12-30:afternoon",
+    "2026-12-30:evening"
   ]
 }
