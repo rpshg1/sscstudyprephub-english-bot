@@ -518,7 +518,12 @@
     "at the drop of a hat",
     "a house of cards",
     "give a wide berth",
-    "keep your nose to the grindstone"
+    "keep your nose to the grindstone",
+    "to turn a deaf ear",
+    "to have the upper hand",
+    "to be in the soup",
+    "to be born with a silver spoon",
+    "to pay through the nose"
   ],
   "syn_ant": [
     "diligent",
@@ -705,7 +710,12 @@
     "bland",
     "coherent",
     "dormant",
-    "ebullient"
+    "ebullient",
+    "hapless",
+    "fickle",
+    "pithy",
+    "obstreperous",
+    "quixotic"
   ],
   "homonyms": [
     "access | excess",
@@ -1111,6 +1121,7 @@
     "2026-12-30:morning",
     "2026-12-30:afternoon",
     "2026-12-30:evening",
-    "2026-12-31:morning"
+    "2026-12-31:morning",
+    "2026-12-31:afternoon"
   ]
 }
