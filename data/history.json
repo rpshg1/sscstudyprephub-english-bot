@@ -533,7 +533,12 @@
     "to have the upper hand",
     "to be in the soup",
     "to be born with a silver spoon",
-    "to pay through the nose"
+    "to pay through the nose",
+    "to get off the hook",
+    "to be at sea",
+    "a tough row to hoe",
+    "to throw in the sponge",
+    "on the spur of the moment"
   ],
   "syn_ant": [
     "diligent",
@@ -725,7 +730,12 @@
     "fickle",
     "pithy",
     "obstreperous",
-    "quixotic"
+    "quixotic",
+    "impediment",
+    "obtuse",
+    "verity",
+    "desolate",
+    "frivolous"
   ],
   "homonyms": [
     "access | excess",
@@ -1144,6 +1154,7 @@
     "2026-12-31:morning",
     "2026-12-31:afternoon",
     "2026-12-31:evening",
-    "2027-01-01:morning"
+    "2027-01-01:morning",
+    "2027-01-01:afternoon"
   ]
 }
