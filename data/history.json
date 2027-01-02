@@ -917,7 +917,12 @@
     "groan | grown",
     "knight | night",
     "leak | leek",
-    "team | teem"
+    "team | teem",
+    "hangar | hanger",
+    "imply | infer",
+    "emerge | immerge",
+    "censer | sensor",
+    "eruption | irruption"
   ],
   "spelling": [
     "lieutenant",
@@ -1079,7 +1084,12 @@
     "irascible",
     "liquefy",
     "memento",
-    "plagiarism"
+    "plagiarism",
+    "colleague",
+    "assessment",
+    "necessary",
+    "recommend",
+    "aggravate"
   ],
   "posted_log": [
     "2026-11-10:afternoon",
@@ -1188,6 +1198,7 @@
     "2027-01-01:afternoon",
     "2027-01-01:evening",
     "2027-01-02:morning",
-    "2027-01-02:afternoon"
+    "2027-01-02:afternoon",
+    "2027-01-02:evening"
   ]
 }
