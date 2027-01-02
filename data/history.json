@@ -548,7 +548,12 @@
     "to be at sea",
     "a tough row to hoe",
     "to throw in the sponge",
-    "on the spur of the moment"
+    "on the spur of the moment",
+    "a white elephant",
+    "to wash dirty linen in public",
+    "to put the cart before the horse",
+    "to be in a quandary",
+    "to read the riot act"
   ],
   "syn_ant": [
     "diligent",
@@ -745,7 +750,12 @@
     "obtuse",
     "verity",
     "desolate",
-    "frivolous"
+    "frivolous",
+    "sanguine",
+    "effrontery",
+    "mellifluous",
+    "pugnacious",
+    "obfuscate"
   ],
   "homonyms": [
     "access | excess",
@@ -1177,6 +1187,7 @@
     "2027-01-01:morning",
     "2027-01-01:afternoon",
     "2027-01-01:evening",
-    "2027-01-02:morning"
+    "2027-01-02:morning",
+    "2027-01-02:afternoon"
   ]
 }
